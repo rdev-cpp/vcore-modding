@@ -1,21 +1,17 @@
 # Файловая структура
 
-Стандартная структура папки мода:
-
 ```text
-Mods/MyMod/
+MyMod/
 ├── info.json
 ├── main.lua
-├── storage.json       (создается автоматически при вызове mod.save_data)
-├── scripts/
-│   └── helpers.lua    (подключается через require("scripts/helpers"))
+├── helpers.lua
+├── icon.png
 └── assets/
-    ├── icon.png
-    └── shoot.wav
+    ├── lamp.png
+    └── click.wav
 ```
 
-## Правила путей
-
-- Точка входа всегда `main.lua` в корне папки мода.
-- Функции `mod.load_sprite`, `mod.load_texture`, `mod.load_sound`, `mod.read_text` принимают путь относительно папки мода (например, `"assets/icon.png"`).
-- `require("sub/file")` также ищет `.lua` относительно папки мода. Выход за пределы папки через `..` запрещен.
+- В корне обязательны `info.json` и `main.lua`. Дополнительные Lua-файлы и иконка `icon.png` или `icon.jpg` необязательны.
+- В `assets/` можно вложить подпапки и файлы `.lua`, `.json`, `.txt`, `.png`, `.jpg`, `.jpeg`, `.wav`, `.ogg` и `.mp3`. Это форматы, которые принимает упаковщик. Отдельные методы игры поддерживают свои форматы.
+- `mod.load_sprite("assets/lamp.png", 32)` загружает спрайт. `require("helpers")` загружает `helpers.lua` из корня, а `require("assets/helpers")` ищет его в `assets/`.
+- [Упаковщик](../workshop.md) создаёт архив с `info.json` и `main.lua` в корне. В папку `Mods/` нужно положить готовый `MyMod.vcmod`.

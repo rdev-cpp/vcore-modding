@@ -26,3 +26,21 @@ Available under both `graphics.*` and `world.*`.
 - `graphics.set_text(text_go, text)`
 - `graphics.set_sprite_color(go, r, g, b, a)`
 - `graphics.set_sorting(go, order, layer_name)`
+
+## Sprites, Trails, and Particles
+
+- `graphics.create_sprite(sprite, x, y)` → `GameObject` — Creates a sprite at world coordinates.
+- `graphics.set_sprite(go, sprite)` — Replaces the `SpriteRenderer` sprite. Pass `nil` to clear it.
+- `graphics.set_sprite_flip(go, horizontal, vertical)` — Flips the sprite on the selected axes.
+- `graphics.set_visible(go, visible)` — Toggles renderers on the object itself. Physics remains active.
+- `graphics.create_trail(target, lifetime, start_width, end_width, r, g, b, a)` → `GameObject` — Attaches a fading trail. Lifetime is in seconds.
+- `graphics.set_trail_emitting(trail, enabled)` — Starts or stops adding new trail segments.
+- `graphics.emit_particles(x, y, count, lifetime, speed, size, r, g, b, a)` — Emits up to 256 particles per call. Lifetime is in seconds.
+
+## Night Lighting
+
+- `graphics.create_light(target, offset_x, offset_y, radius, intensity, r, g, b, angle)` → `GameObject` — Attaches a light at a local offset.
+- `graphics.set_light(light, radius, intensity, r, g, b, angle)` — Updates the light settings.
+- `graphics.set_light_enabled(light, enabled)` — Enables or disables the light.
+
+Lights are visible in night mode. Radius is in world units and angle is in degrees. Use `360` for a circular light or a smaller angle for a beam along the light's local `+X` axis. Sprites, trails, and lights created with these methods are removed when the mod unloads.

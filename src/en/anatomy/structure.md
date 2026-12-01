@@ -1,19 +1,17 @@
 # Folder Structure
 
 ```text
-Mods/MyMod/
+MyMod/
 ├── info.json
 ├── main.lua
-├── storage.json       (created automatically by mod.save_data)
-├── scripts/
-│   └── helpers.lua    (loaded via require("scripts/helpers"))
+├── helpers.lua
+├── icon.png
 └── assets/
-    ├── icon.png
-    └── shoot.wav
+    ├── lamp.png
+    └── click.wav
 ```
 
-## Path Rules
-
-- Entry point is always `main.lua` in the mod root.
-- `mod.load_sprite`, `mod.load_texture`, `mod.load_sound`, `mod.read_text` take paths relative to the mod folder (e.g., `"assets/icon.png"`).
-- `require("sub/file")` resolves `.lua` files relative to the mod folder. Traversing outside with `..` throws a security exception.
+- The root must contain `info.json` and `main.lua`. Additional Lua files and an `icon.png` or `icon.jpg` are optional.
+- `assets/` can contain subfolders and `.lua`, `.json`, `.txt`, `.png`, `.jpg`, `.jpeg`, `.wav`, `.ogg`, and `.mp3` files. These are the packer's accepted extensions. Individual game APIs have their own format support.
+- `mod.load_sprite("assets/lamp.png", 32)` loads a sprite. `require("helpers")` loads `helpers.lua` from the root, and `require("assets/helpers")` looks in `assets/`.
+- The [packer](../workshop.md) puts `info.json` and `main.lua` at the archive root. Place the finished `MyMod.vcmod` in `Mods/`.

@@ -1,19 +1,12 @@
-# Distribution & Workshop
+# Packaging and Sharing Mods
 
-The built-in Workshop client in the main menu is **currently disabled**.
+- [Download ModPacker.exe for Windows x64](https://github.com/rdev-cpp/VCore-ModPacker/releases/download/v1.0.0/ModPacker.exe)
+- [Source code on GitHub](https://github.com/rdev-cpp/VCore-ModPacker)
+- [EXE on Telegram](https://t.me/velveticsplace)
 
-## Installing and Sharing Mods
+1. Launch `ModPacker.exe` and enter the path to your [mod source folder](anatomy/structure.md).
+2. Read the console output. It lists the files checked and shows the results of parsing `info.json` and checking its field types. A successful run saves `MyMod.vcmod` next to the source folder.
+3. Copy the intact `MyMod.vcmod` into `Mods/`. Use **open folder** in the main menu's mod screen to locate it.
+4. Click **reload** in the mod menu and check that the mod is enabled.
 
-1. Package your mod folder (containing `info.json`, `main.lua`, and `assets/` if used) into a `.zip` archive.
-2. To install, extract the mod folder into `Mods/` next to the game executable:
-   ```text
-   Velvetics-Core/
-     Mods/
-       MyMod/
-         info.json
-         main.lua
-         assets/
-   ```
-3. Enable the mod in the main menu under **mods**.
-
-Exclude generated `storage.json` files when packaging a mod for release.
+Share the finished `.vcmod` file. Keep `storage.json` outside the source folder you give to the packer. The game checks Lua syntax and execution.

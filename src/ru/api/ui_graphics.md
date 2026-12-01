@@ -28,3 +28,21 @@
 - `graphics.set_text(text_go, text)`
 - `graphics.set_sprite_color(go, r, g, b, a)`
 - `graphics.set_sorting(go, order, layer_name)`
+
+## Спрайты, шлейфы и частицы
+
+- `graphics.create_sprite(sprite, x, y)` → `GameObject` — Создаёт спрайт в мировых координатах.
+- `graphics.set_sprite(go, sprite)` — Меняет спрайт у `SpriteRenderer`. Передайте `nil`, чтобы убрать изображение.
+- `graphics.set_sprite_flip(go, horizontal, vertical)` — Отражает спрайт по указанным осям.
+- `graphics.set_visible(go, visible)` — Переключает рендереры на самом объекте. Физика продолжает работать.
+- `graphics.create_trail(target, lifetime, start_width, end_width, r, g, b, a)` → `GameObject` — Прикрепляет затухающий шлейф. Время жизни в секундах.
+- `graphics.set_trail_emitting(trail, enabled)` — Включает или выключает появление новых сегментов.
+- `graphics.emit_particles(x, y, count, lifetime, speed, size, r, g, b, a)` — Выпускает до 256 частиц за вызов. Время жизни в секундах.
+
+## Ночное освещение
+
+- `graphics.create_light(target, offset_x, offset_y, radius, intensity, r, g, b, angle)` → `GameObject` — Прикрепляет источник света по локальному смещению.
+- `graphics.set_light(light, radius, intensity, r, g, b, angle)` — Меняет параметры источника света.
+- `graphics.set_light_enabled(light, enabled)` — Включает или выключает источник света.
+
+Свет виден в ночном режиме. Радиус задаётся в мировых единицах, угол в градусах. При `360` свет круговой, при меньшем угле луч направлен вдоль локальной оси `+X` источника. Спрайты, шлейфы и источники света, созданные этими методами, удаляются при выгрузке мода.
