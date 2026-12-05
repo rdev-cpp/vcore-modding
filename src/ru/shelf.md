@@ -20,12 +20,18 @@
 ## Регистрация предмета
 
 ```lua
-world.register_spawn_item(lane, icon_sprite, spawn_callback)
+world.register_spawn_item(lane, icon_sprite, spawn_callback, en_name, en_info, ru_name, ru_info)
 ```
 
 - `lane` (`number`): индекс `0..5`.
 - `icon_sprite` (`Sprite`): иконка для ячейки меню (обычно 32x32).
 - `spawn_callback` (`function(x, y)`): вызывается при клике ЛКМ в мире, должна возвращать `GameObject`.
+
+- `en_name`, `en_info` (`string`, необязательно): название и описание на английском.
+- `ru_name`, `ru_info` (`string`, необязательно): название и описание на русском.
+
+Название и описание показываются в Q-меню при наведении на предмет. Если английское название не задано или пустое, используется название мода; если русского названия нет — английское. Если английское описание не задано, оно пустое; если русское описание не задано или пустое, используется английское. Чтобы пропустить аргумент перед следующим, передай `nil`.
+
 
 ## Пример
 
@@ -36,7 +42,7 @@ function on_init()
     crateSprite = mod.load_sprite("assets/crate.png", 32)
     world.register_spawn_item(0, crateSprite, function(x, y)
         return world.create_prop("my_crate", crateSprite, x, y, 5.0, 0.5, 0.1, 1.0)
-    end)
+    end, "Crate", "A sturdy wooden crate.", "Ящик", "Прочный деревянный ящик.")
 end
 ```
 

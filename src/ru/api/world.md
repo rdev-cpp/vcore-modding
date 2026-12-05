@@ -14,7 +14,7 @@
 - `world.find(name)` -> `GameObject | nil` — поиск по имени (`GameObject.Find`).
 - `world.find_with_tag(tag)` -> `GameObject[]` — поиск по тегу.
 - `world.get_grabbed()` -> `GameObject | nil` — возвращает объект, который игрок сейчас держит курсором (`Tugger.Gripped`).
-- `world.register_spawn_item(lane, sprite, spawn_callback)` — добавляет предмет в меню `Q` (полки `0..5`).
+- `world.register_spawn_item(lane, sprite, spawn_callback, en_name, en_info, ru_name, ru_info)` — добавляет предмет в меню `Q` (полки `0..5`). Названия и описания необязательны; порядок аргументов и пример — в разделе [SpawnShelf](../shelf.md).
 
 ## Трансформ, иерархия и свойства
 

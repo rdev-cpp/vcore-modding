@@ -11,7 +11,7 @@ Object spawning, hierarchy, people, syringes, right-click context actions, radia
 - `world.find(name)` -> `GameObject | nil`
 - `world.find_with_tag(tag)` -> `GameObject[]`
 - `world.get_grabbed()` -> `GameObject | nil` — object currently held by the cursor (`Tugger.Gripped`).
-- `world.register_spawn_item(lane, sprite, spawn_callback)` — registers item into `Q` menu (lanes `0..5`).
+- `world.register_spawn_item(lane, sprite, spawn_callback, en_name, en_info, ru_name, ru_info)` — registers an item in the `Q` menu (lanes `0..5`). Names and descriptions are optional; see [SpawnShelf](../shelf.md) for argument order and an example.
 
 ## Transform, Hierarchy & Properties
 
